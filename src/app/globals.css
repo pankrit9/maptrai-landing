@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+/*
+ * MaptrAI warm-light palette.
+ * Mirrored from the leadgen project (design_handoff_maptrai_revamp).
+ */
+:root {
+  /* Surfaces and ink */
+  --bg-primary: #F6F4EF;        /* paper, app canvas */
+  --bg-secondary: #EFEBE2;      /* paper2, hover fills, track backgrounds */
+  --bg-card: #FFFFFF;           /* cards, panels, inputs */
+  --bg-input: #FFFFFF;
+  --border: #E7E2D8;            /* line */
+  --border-soft: #F0ECE3;       /* subtle dividers */
+  --border-focus: #5A43E8;      /* accent */
+  --text-primary: #16141D;      /* ink */
+  --text-secondary: #56525F;    /* ink-soft */
+  --text-muted: #928D9C;        /* ink-faint */
+
+  /* Accent and semantic */
+  --accent: #5A43E8;
+  --accent-hover: #4632C9;      /* accent-deep */
+  --accent-light: #ECE9FD;      /* legacy alias for accent-soft */
+  --accent-soft: #ECE9FD;
+  --success: #1B9E68;           /* signal */
+  --warning: #C77B22;           /* amber */
+  --error: #CE3F63;             /* rose */
+
+  /* Tint backgrounds */
+  --signal-soft: #E1F3EA;
+  --amber-soft: #FBEEDB;
+  --rose-soft: #FBE7EC;
+
+  /* Dark surfaces */
+  --night: #100E17;
+  --night-2: #181523;
+  --night-3: #221E31;
+
+  /* Radii */
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+
+  /* Shadows */
+  --shadow-soft: 0 1px 2px rgba(22,20,29,0.04), 0 8px 24px -12px rgba(22,20,29,0.12);
+  --shadow-card: 0 1px 3px rgba(22,20,29,0.05), 0 18px 40px -20px rgba(22,20,29,0.18);
+  --shadow-float: 0 24px 60px -24px rgba(22,20,29,0.30);
+  --shadow-glow: 0 0 0 1px rgb(90 67 232 / 0.12), 0 18px 50px -16px rgb(90 67 232 / 0.45);
+}
+
+@theme inline {
+  /* Surfaces and ink */
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-card: var(--bg-card);
+  --color-bg-input: var(--bg-input);
+  --color-border: var(--border);
+  --color-border-soft: var(--border-soft);
+  --color-border-focus: var(--border-focus);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+
+  /* Accent and semantic */
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-light: var(--accent-light);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+
+  /* Tints */
+  --color-signal-soft: var(--signal-soft);
+  --color-amber-soft: var(--amber-soft);
+  --color-rose-soft: var(--rose-soft);
+
+  /* Dark */
+  --color-night: var(--night);
+  --color-night-2: var(--night-2);
+  --color-night-3: var(--night-3);
+
+  /* Fonts (set via next/font/google CSS variables in layout.tsx) */
+  --font-display: var(--font-space-grotesk), 'Space Grotesk', system-ui, sans-serif;
+  --font-sans: var(--font-instrument-sans), 'Instrument Sans', system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Shadows */
+  --shadow-soft: var(--shadow-soft);
+  --shadow-card: var(--shadow-card);
+  --shadow-float: var(--shadow-float);
+  --shadow-glow: var(--shadow-glow);
+}
+
+@layer base {
+  :root {
+    --font-display: var(--font-space-grotesk), 'Space Grotesk', system-ui, sans-serif;
+    --font-sans: var(--font-instrument-sans), 'Instrument Sans', system-ui, sans-serif;
+    --font-mono: var(--font-jetbrains-mono), 'JetBrains Mono', ui-monospace, monospace;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+::-webkit-scrollbar-thumb {
+  background: #D8D2C6;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C2BBAD;
+}
+
+/* Landing page entrance: subtle translate + fade. */
+@keyframes fadeup {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fadeup {
+  animation: fadeup 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fadeup { animation: none; }
+}
+
+/* Decorative dot grain (used by hero + accent CTA). */
+.grain {
+  background-image: radial-gradient(rgba(22,20,29,0.025) 1px, transparent 1px);
+  background-size: 4px 4px;
+}
